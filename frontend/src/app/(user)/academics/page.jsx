@@ -28,7 +28,7 @@ export default async function AcademicsPage() {
     <>
       <AcademicsHero data={academicsHero} />
       <AcademicStages content={content} />
-      <CurriculumMethodologySection />
+      <CurriculumMethodologySection content={content} />
       <AcademicCalendarPreview />
       <ExaminationInformation />
       <CtaBanner data={academicsCta} />

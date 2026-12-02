@@ -25,7 +25,7 @@ export default async function CurriculumPage() {
       <AcademicStages content={content} />
 
       {/* CBSE Curriculum (left) + Teaching Methodology (right) */}
-      <CurriculumMethodologySection />
+      <CurriculumMethodologySection content={content} />
 
       {/* Admission CTA */}
       <CtaBanner data={academicsCta} />

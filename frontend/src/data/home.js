@@ -60,7 +60,7 @@ export const stats = [
 
 // ── Chairman's Message ────────────────────────────────────────────────────────
 export const directorMessage = {
-  heading:     "Chairman's Message",
+  heading:     "Director's Message",
   quote:
     "Our vision is to create a nurturing and progressive learning environment where tradition meets innovation, knowledge inspires creativity, and values build character.",
   note:        "A Vision for Excellence, A Commitment to Values",

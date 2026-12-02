@@ -5,50 +5,51 @@ import TeachingMethodologyCard from "@/components/academics/TeachingMethodologyC
 import { teachingMethodology as d } from "@/data/academics";
 
 /**
- * TeachingMethodology — client component (MobileSlider needs useRef/useState).
- *
- * Desktop (md+): 3-column grid of TeachingMethodologyCard.
- * Mobile (below md): one card per swipe via MobileSlider.
- *
- * Zero rounded-*. Zero literal text.
- * All content from data/academics.js → teachingMethodology.
+ * TeachingMethodology — client component.
+ * Props:
+ *   content — CMS blocks from /api/content/academics (optional)
+ *             Falls back to static data/academics.js if key missing or empty.
  */
-export default function TeachingMethodology() {
+export default function TeachingMethodology({ content = {} }) {
+  // Section description — CMS or static
+  const description = content?.["academics.methodology.description"]?.value || d.description;
+
+  // Per-card description overrides with static fallback
+  const itemDescriptions = {
+    'concept-led':     content?.["academics.methodology.concept.description"]?.value  || null,
+    'activity-based':  content?.["academics.methodology.activity.description"]?.value || null,
+    'career-guidance': content?.["academics.methodology.career.description"]?.value   || null,
+  };
+
+  const items = d.items.map(item => ({
+    ...item,
+    description: itemDescriptions[item.id] || item.description,
+  }));
+
   return (
     <div>
-
       {/* Eyebrow */}
-      <span
-        className="inline-flex items-center gap-2
-                   text-[11px] md:text-xs font-semibold uppercase
-                   tracking-[0.2em] text-red-600"
-      >
+      <span className="inline-flex items-center gap-2 text-[11px] md:text-xs font-semibold uppercase tracking-[0.2em] text-red-600">
         <span aria-hidden="true" className="w-8 h-[2px] bg-red-600 shrink-0" />
         {d.eyebrow}
       </span>
 
       {/* Heading */}
-      <h2
-        className="mt-4 text-2xl md:text-4xl
-                   font-serif font-bold text-[#0B3D91] leading-tight"
-      >
+      <h2 className="mt-4 text-2xl md:text-4xl font-serif font-bold text-[#0B3D91] leading-tight">
         {d.heading}
       </h2>
 
       {/* Red rule */}
-      <div
-        aria-hidden="true"
-        className="w-12 h-[2px] md:h-1 bg-red-600 mt-4"
-      />
+      <div aria-hidden="true" className="w-12 h-[2px] md:h-1 bg-red-600 mt-4" />
 
-      {/* Description */}
+      {/* Description — CMS or static */}
       <p className="mt-5 text-sm md:text-base text-gray-600 leading-relaxed">
-        {d.description}
+        {description}
       </p>
 
       {/* Mobile slider — hidden md+ */}
       <MobileSlider
-        items={d.items}
+        items={items}
         breakpoint="md"
         slideWidth="w-[calc(100vw-2.5rem)]"
         activeDotClass="w-6 h-2 bg-red-600"
@@ -57,15 +58,11 @@ export default function TeachingMethodology() {
       />
 
       {/* Desktop grid — hidden below md */}
-      <div
-        className="hidden md:grid md:grid-cols-3
-                   gap-5 lg:gap-6 mt-8"
-      >
-        {d.items.map((item) => (
+      <div className="hidden md:grid md:grid-cols-3 gap-5 lg:gap-6 mt-8">
+        {items.map((item) => (
           <TeachingMethodologyCard key={item.id} item={item} />
         ))}
       </div>
-
     </div>
   );
 }
