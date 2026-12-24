@@ -68,7 +68,7 @@ export const directorMessage = {
   designation: "Chairman, Tilak Global School",
   cta: {
     label: "Read Full Message",
-    href:  "/about-us/principals-message",
+    href:  "/about-us/directors-message",
   },
   image: {
     src:     "/images/chairman-rs-tanwar.jpg",

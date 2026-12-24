@@ -92,6 +92,21 @@ export const principalsMessageHero = {
   },
 };
 
+export const directorsMessageHero = {
+  badge:   "Director's Message",
+  heading: "Director's Message",
+  subtext: "A vision for excellence — from the Director of Tilak Global School.",
+  breadcrumb: [
+    { label: "Home",               href: "/" },
+    { label: "About Us",           href: "/about-us" },
+    { label: "Director's Message", href: "/about-us/directors-message" },
+  ],
+  image: {
+    src: "https://res.cloudinary.com/h6erncmn/image/upload/v1794421761/tilak-global-school/hero/homepage-hero.jpg",
+    alt: "School leadership at Tilak Global School",
+  },
+};
+
 export const infrastructureHero = {
   badge:   "Campus & Facilities",
   heading: "School Infrastructure",

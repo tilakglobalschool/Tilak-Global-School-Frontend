@@ -48,6 +48,24 @@ export default function ContentPage() {
     setSaving(false);
   };
 
+  const handleSaveAndPublish = async () => {
+    if (!editing) return;
+    const key = editing.key;
+    setSaving(true);
+    try {
+      // Step 1: save as draft
+      await adminApi.updateContent(key, { draftValue: draft });
+      // Step 2: promote draft → live value
+      await adminApi.publishContent(key);
+      toast.success('Content saved and published');
+      setModal(false);
+      load();
+    } catch (err) {
+      toast.error(err.message || 'Save & Publish failed');
+    }
+    setSaving(false);
+  };
+
   const handlePublish = async (key) => {
     try { await adminApi.publishContent(key); toast.success('Content published'); }
     catch (err) { toast.error(err.message || 'Publish failed'); }
@@ -151,10 +169,7 @@ export default function ContentPage() {
                 className="flex-1 py-2 rounded-xl border border-navy text-navy text-xs font-medium hover:bg-sky disabled:opacity-50">
                 Save Draft
               </button>
-              <button onClick={async () => {
-                  await handleSaveDraft();
-                  await handlePublish(editing.key);
-                }}
+              <button onClick={handleSaveAndPublish}
                 disabled={saving}
                 className="flex-1 py-2 rounded-xl bg-navy text-white text-xs font-medium hover:bg-navy-2 disabled:opacity-50">
                 {saving ? 'Saving...' : 'Save & Publish'}
