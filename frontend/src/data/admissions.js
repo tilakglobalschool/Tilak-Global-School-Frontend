@@ -37,8 +37,8 @@ export const admissionsHero = {
     { label: "Admissions", href: "/admissions" },
   ],
   image: {
-    src: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1800&q=80&fm=webp",
-    alt: "Students in a classroom at Tilak Global School",
+    src: "https://res.cloudinary.com/h6erncmn/image/upload/v1798119967/tilak-global-school/hero/admission-bg.jpg",
+    alt: "Admissions at Tilak Global School, Jaipur",
   },
 };
 
@@ -83,8 +83,8 @@ export const onlineAdmissionHero = {
     { label: "Online Admission Form",  href: "/admissions/online-admission-form" },
   ],
   image: {
-    src: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1800&q=80&fm=webp",
-    alt: "Student filling out a form at school",
+    src: "https://res.cloudinary.com/h6erncmn/image/upload/v1798120171/tilak-global-school/hero/online-admission-hero.jpg",
+    alt: "Online Admission Form — Tilak Global School",
   },
 };
 

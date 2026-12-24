@@ -1,6 +1,7 @@
 ﻿import { getSettings } from "@/lib/api";
 import { siteConfig }  from "@/data/siteConfig";
-import ContactForm     from "@/components/contact/ContactForm";
+import ContactForm       from "@/components/contact/ContactForm";
+import SchoolLocationMap from "@/components/contact/SchoolLocationMap";
 import { MapPin, Phone, Mail, Clock, MessageCircle } from "lucide-react";
 
 export const dynamic = "force-dynamic";
@@ -134,24 +135,8 @@ export default async function ContactUsPage() {
         </div>
       </div>
 
-      {/* Map embed */}
-      {mapEmbedUrl && (
-        <div className="mt-16">
-          <h2 className="font-serif text-xl font-bold text-[#0B3D91] mb-4">Find Us</h2>
-          <div className="border border-[#0B3D91]/20 overflow-hidden aspect-video">
-            <iframe
-              src={mapEmbedUrl}
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="Tilak Global School Location"
-            />
-          </div>
-        </div>
-      )}
+      {/* Map embed — permanent always-visible location section */}
+      <SchoolLocationMap />
     </div>
   );
 }

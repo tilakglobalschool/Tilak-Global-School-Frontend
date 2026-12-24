@@ -72,8 +72,8 @@ export const newsEventsHero = {
     { label: "News & Events", href: "/news-events" },
   ],
   image: {
-    src: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1800&q=80&fm=webp",
-    alt: "Students at a school event at Tilak Global School",
+    src: "https://res.cloudinary.com/h6erncmn/image/upload/v1798119970/tilak-global-school/hero/news-events-bg.jpg",
+    alt: "News & Events — Tilak Global School, Jaipur",
   },
 };
 

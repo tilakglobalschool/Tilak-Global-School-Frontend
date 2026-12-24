@@ -15,8 +15,8 @@ export const galleryHero = {
     { label: "Gallery", href: "/gallery" },
   ],
   image: {
-    src: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1800&q=80&fm=webp",
-    alt: "Students at Tilak Global School events and activities",
+    src: "https://res.cloudinary.com/h6erncmn/image/upload/v1798119969/tilak-global-school/hero/gallery-hero.jpg",
+    alt: "School Gallery — Tilak Global School, Jaipur",
   },
 };
 
