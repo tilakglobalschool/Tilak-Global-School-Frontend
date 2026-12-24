@@ -111,7 +111,7 @@ export default function ContentPage() {
                 <span className="text-xs font-semibold text-navy dark:text-blue-300 capitalize">{section}</span>
                 {expanded[section] ? <ChevronDown size={14} className="text-muted" /> : <ChevronRight size={14} className="text-muted" />}
               </button>
-              {(!expanded[section]) && (
+              {(expanded[section]) && (
                 <div className="border-t border-line dark:border-gray-800">
                   {items.map(b => (
                     <div key={b.key} className="flex items-start gap-3 px-4 py-2.5 border-b border-line/50 dark:border-gray-800/50 last:border-0">
@@ -156,8 +156,8 @@ export default function ContentPage() {
                   placeholder="One item per line"
                   className="w-full px-3 py-2 text-xs rounded-xl border border-line dark:border-gray-700 bg-white dark:bg-gray-800 text-ink dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-navy/30 resize-none font-mono" />
               ) : editing.type === 'richtext' ? (
-                <textarea value={draft} onChange={e=>setDraft(e.target.value)} rows={8}
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-line dark:border-gray-700 bg-white dark:bg-gray-800 text-ink dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-navy/30 resize-none" />
+                <textarea value={draft} onChange={e=>setDraft(e.target.value)} rows={16}
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-line dark:border-gray-700 bg-white dark:bg-gray-800 text-ink dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-navy/30 resize-y" />
               ) : (
                 <input value={draft} onChange={e=>setDraft(e.target.value)}
                   className="w-full px-3 py-2 text-xs rounded-xl border border-line dark:border-gray-700 bg-white dark:bg-gray-800 text-ink dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-navy/30" />

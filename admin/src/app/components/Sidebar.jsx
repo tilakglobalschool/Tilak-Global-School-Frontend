@@ -5,21 +5,22 @@ import { useAuth } from '@/app/AuthContext';
 import {
   LayoutDashboard, Users, FileText, Image, Newspaper,
   Download, DollarSign, HelpCircle, Settings, Mail,
-  GraduationCap, ChevronLeft, ChevronRight,
+  GraduationCap, CalendarDays, ChevronLeft, ChevronRight,
 } from 'lucide-react';
 
 const NAV = [
-  { href: '/',             label: 'Dashboard',       icon: LayoutDashboard, perm: null },
-  { href: '/admissions',   label: 'Admissions',      icon: GraduationCap,   perm: ['admissions','view'] },
-  { href: '/content',      label: 'Content',         icon: FileText,        perm: ['content','view'] },
-  { href: '/gallery',      label: 'Gallery',         icon: Image,           perm: ['gallery','view'] },
-  { href: '/news',         label: 'News & Events',   icon: Newspaper,       perm: ['news','view'] },
-  { href: '/documents',    label: 'Documents',       icon: Download,        perm: ['documents','view'] },
-  { href: '/fees',         label: 'Fee Structure',   icon: DollarSign,      perm: ['fees','view'] },
-  { href: '/faqs',         label: 'FAQs',            icon: HelpCircle,      perm: ['faqs','view'] },
-  { href: '/contact',      label: 'Contact',         icon: Mail,            perm: ['contactEnquiries','view'] },
-  { href: '/settings',     label: 'Settings',        icon: Settings,        perm: ['settings','view'] },
-  { href: '/users',        label: 'Users',           icon: Users,           perm: ['userManagement','view'] },
+  { href: '/',                 label: 'Dashboard',       icon: LayoutDashboard, perm: null },
+  { href: '/admissions',       label: 'Admissions',      icon: GraduationCap,   perm: ['admissions','view'] },
+  { href: '/content',          label: 'Content',         icon: FileText,        perm: ['content','view'] },
+  { href: '/gallery',          label: 'Gallery',         icon: Image,           perm: ['gallery','view'] },
+  { href: '/news',             label: 'News & Events',   icon: Newspaper,       perm: ['news','view'] },
+  { href: '/upcoming-events',  label: 'Upcoming Events', icon: CalendarDays,    perm: ['content','view'] },
+  { href: '/documents',        label: 'Documents',       icon: Download,        perm: ['documents','view'] },
+  { href: '/fees',             label: 'Fee Structure',   icon: DollarSign,      perm: ['fees','view'] },
+  { href: '/faqs',             label: 'FAQs',            icon: HelpCircle,      perm: ['faqs','view'] },
+  { href: '/contact',          label: 'Contact',         icon: Mail,            perm: ['contactEnquiries','view'] },
+  { href: '/settings',         label: 'Settings',        icon: Settings,        perm: ['settings','view'] },
+  { href: '/users',            label: 'Users',           icon: Users,           perm: ['userManagement','view'] },
 ];
 
 export default function Sidebar({ collapsed, onToggle }) {

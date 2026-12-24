@@ -129,11 +129,16 @@ export function submitContact(data) {
 
 /**
  * Section images — admin-assigned images grouped by section and slot.
- * Returns { sectionKey: { slotKey: { imageUrl, alt, objectPosition } } }
- * Falls back gracefully to {} on error so static data-file images are used.
  */
 export function getSectionImages() {
   return apiFetch('/section-images');
+}
+
+/**
+ * Upcoming events — published, ordered by displayOrder.
+ */
+export function getUpcomingEvents() {
+  return apiFetch('/upcoming-events');
 }
 
 export default apiFetch;

@@ -5,7 +5,7 @@ import UpcomingEvents     from "@/components/news-events/UpcomingEvents";
 import NewsNoticesLayout  from "@/components/news-events/NewsNoticesLayout";
 import PreviousEvents     from "@/components/news-events/PreviousEvents";
 import CtaBanner          from "@/components/shared/CtaBanner";
-import { getNews, getSectionImages } from "@/lib/api";
+import { getNews, getSectionImages, getUpcomingEvents } from "@/lib/api";
 import { newsEventsHero, newsEventsPage, newsEventsCta } from "@/data/newsEvents";
 
 export const dynamic = "force-dynamic";
@@ -29,12 +29,14 @@ export const metadata = {
  *   News + Notices → Previous Events → CTA
  */
 export default async function NewsEventsPage() {
-  const [{ data }, sectionImagesRes] = await Promise.all([
+  const [{ data }, sectionImagesRes, dbEventsRes] = await Promise.all([
     getNews("?limit=100&status=published"),
     getSectionImages(),
+    getUpcomingEvents(),
   ]);
   const allPosts      = data?.posts            || [];
   const sectionImages = sectionImagesRes.data?.sections || {};
+  const dbEvents      = dbEventsRes.data?.events || [];
 
   const now = new Date();
 
@@ -98,7 +100,7 @@ export default async function NewsEventsPage() {
       {/* Annual Day — Blog card + image slider */}
       <AnnualDaySection data={annualDayData} />
 
-      <UpcomingEvents    apiItems={upcoming} sectionImages={sectionImages} />
+      <UpcomingEvents    dbEvents={dbEvents} apiItems={upcoming} sectionImages={sectionImages} />
       <NewsNoticesLayout apiNews={news} apiNotices={notices} />
       <PreviousEvents    apiItems={previous} sectionImages={sectionImages} />
       <CtaBanner data={newsEventsCta} />

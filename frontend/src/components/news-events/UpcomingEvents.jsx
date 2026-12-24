@@ -10,15 +10,38 @@ import { upcomingEvents as d } from "@/data/newsEvents";
  * UpcomingEvents — client component (MobileSlider needs useState/useRef).
  *
  * Props:
- *   apiItems      — NewsPost docs from API (category=Event, date>=today)
+ *   dbEvents      — UpcomingEvent docs from /api/upcoming-events (new DB-backed)
+ *   apiItems      — NewsPost docs from /api/news (category=Event, date>=today) — legacy
  *   sectionImages — admin image assignments map from /api/section-images
  *
- * Image resolution per card:
- *   1. Admin-assigned image for sectionKey:'upcomingEvents', slotKey: item.id
- *   2. API post imageUrl (if post came from admin)
- *   3. Static fallback from data/newsEvents.js
+ * Priority:
+ *   1. dbEvents (new UpcomingEvent MongoDB collection) — if available
+ *   2. apiItems (News category=Event) — legacy fallback
+ *   3. d.items (static data/newsEvents.js) — offline fallback
  */
-export default function UpcomingEvents({ apiItems = [], sectionImages = {} }) {
+export default function UpcomingEvents({ dbEvents = [], apiItems = [], sectionImages = {} }) {
+
+  // Map DB events to EventCard shape
+  const dbCards = dbEvents.map(ev => {
+    const dateDisplay = ev.dateStatus === 'confirmed' && ev.eventDate
+      ? new Date(ev.eventDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
+      : ev.dateLabel || 'Date to be announced';
+
+    return {
+      id:            ev.slotKey,          // stable slotKey for image resolution
+      title:         ev.title,
+      description:   ev.shortDescription,
+      category:      ev.category,
+      date:          dateDisplay,
+      dateConfirmed: ev.dateStatus === 'confirmed',
+      image: {
+        src: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=clip&w=900&q=80&fm=webp",
+        alt: ev.title,
+      },
+    };
+  });
+
+  // Legacy: map NewsPost docs
   const apiCards = apiItems.map(p => ({
     id:            p._id,
     title:         p.title,
@@ -28,12 +51,13 @@ export default function UpcomingEvents({ apiItems = [], sectionImages = {} }) {
     dateConfirmed: true,
     slug:          p.slug,
     image: {
-      src: p.imageUrl ? getUploadUrl(p.imageUrl) : "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80&fm=webp",
+      src: p.imageUrl ? getUploadUrl(p.imageUrl) : "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=clip&w=900&q=80&fm=webp",
       alt: p.title,
     },
   }));
 
-  const items = apiCards.length > 0 ? apiCards : d.items;
+  // Priority: DB events → legacy events → static fallback
+  const items = dbCards.length > 0 ? dbCards : apiCards.length > 0 ? apiCards : d.items;
   if (!items || items.length === 0) return null;
 
   return (
@@ -73,14 +97,10 @@ export default function UpcomingEvents({ apiItems = [], sectionImages = {} }) {
   );
 }
 
-/**
- * Resolves the image for one event card.
- * Priority: admin assignment → item's own image src
- */
 function resolveEventImage(item, sectionKey, sectionImages) {
   const slotKey = item.id;
-  const src = resolveImage(sectionImages,   sectionKey, slotKey, item.image.src);
-  const alt = resolveAlt(sectionImages,     sectionKey, slotKey, item.image.alt);
+  const src = resolveImage(sectionImages,    sectionKey, slotKey, item.image.src);
+  const alt = resolveAlt(sectionImages,      sectionKey, slotKey, item.image.alt);
   const pos = resolvePosition(sectionImages, sectionKey, slotKey, 'center');
   return { src, alt, objectPosition: pos };
 }

@@ -40,7 +40,8 @@ export default async function DirectorsMessagePage() {
     : "https://res.cloudinary.com/h6erncmn/image/upload/v1794547657/tilak-global-school/media/ppw2ynow0qf2lwg8bwno.jpg";
 
   /* Full message from CMS → split on \n\n, fallback to static paragraphs */
-  const cmsMessage = content?.["about.chairman.fullMessage"]?.value;
+  // Director uses its own key — separate from Chairman's message
+  const cmsMessage = content?.["about.director.fullmessage"]?.value;
   const paragraphs = cmsMessage && cmsMessage.trim()
     ? cmsMessage.split(/\n\n+/).map(p => p.trim()).filter(Boolean)
     : STATIC_MESSAGE;

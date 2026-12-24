@@ -112,7 +112,11 @@ export const adminApi = {
   updateGallery:       (id, body)  => http('PUT',    `/admin/gallery/${id}`,   body),
   deleteGallery:       (id)        => http('DELETE', `/admin/gallery/${id}`),
 
-  // ── Image Assignments ─────────────────────────────────────────────────────
+  // ── Upcoming Events ───────────────────────────────────────────────────────────
+  upcomingEvents:      ()                    => http('GET',   '/admin/upcoming-events'),
+  updateUpcomingEvent: (id, body)            => http('PATCH', `/admin/upcoming-events/${id}`, body),
+  toggleUpcomingStatus:(id, status)          => http('PATCH', `/admin/upcoming-events/${id}/status`, { status }),
+  reorderUpcomingEvents:(order)              => http('PATCH', '/admin/upcoming-events/reorder', { order }),
   imageSlotRegistry:   ()                       => http('GET',    '/admin/image-assignments/registry'),
   imageAssignments:    ()                       => http('GET',    '/admin/image-assignments'),
   assignImage:         (body)                   => http('PUT',    '/admin/image-assignments', body),
