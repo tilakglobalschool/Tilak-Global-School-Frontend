@@ -12,6 +12,7 @@ export const NAV_ITEMS = [
       { label: "Our School",          href: "/about-us/our-school" },
       { label: "Vision & Mission",    href: "/about-us/vision-mission" },
       { label: "Director's Message",  href: "/about-us/directors-message" },
+      { label: "Chairman's Message",  href: "/about-us/principals-message" },
       { label: "Infrastructure",      href: "/about-us/infrastructure" },
     ],
   },

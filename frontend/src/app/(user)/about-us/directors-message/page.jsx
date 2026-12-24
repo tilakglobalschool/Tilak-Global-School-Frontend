@@ -33,11 +33,11 @@ export default async function DirectorsMessagePage() {
   const content  = contentRes.data?.content   || {};
 
   /* Prefer live settings data, fallback to static */
-  const name        = settings?.directorName        || "Mr. R. S. Tanwar";
+  const name        = settings?.directorName        || "Abhay Tanwar";
   const designation = settings?.directorDesignation || "Director, Tilak Global School";
   const photoUrl    = settings?.directorPhotoUrl?.startsWith("http")
     ? settings.directorPhotoUrl
-    : "/images/chairman-rs-tanwar.jpg";
+    : "https://res.cloudinary.com/h6erncmn/image/upload/v1794547657/tilak-global-school/media/ppw2ynow0qf2lwg8bwno.jpg";
 
   /* Full message from CMS → split on \n\n, fallback to static paragraphs */
   const cmsMessage = content?.["about.chairman.fullMessage"]?.value;
