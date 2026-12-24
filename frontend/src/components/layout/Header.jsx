@@ -28,7 +28,7 @@ export default function Header({ settings }) {
     ...siteConfig,
     ...(settings && {
       name:         settings.schoolName      || siteConfig.name,
-      tagline:      settings.schoolSubtitle  || settings.topBarTagline || siteConfig.tagline,
+      tagline:      settings.topBarTagline  || settings.schoolSubtitle || siteConfig.tagline,
       address:      settings.address         || siteConfig.address,
       addressShort: settings.address         || siteConfig.addressShort,
       phone:        settings.phone           || siteConfig.phone,
