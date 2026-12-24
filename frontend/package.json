@@ -8,7 +8,8 @@
     "build": "next build",
     "build:clean": "rimraf .next node_modules/.cache && next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "fallback:snapshot": "node ../scripts/fallback-snapshot.js"
   },
   "dependencies": {
     "es-abstract": "^1.24.2",

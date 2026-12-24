@@ -35,7 +35,7 @@ export default function Header({ settings }) {
       phoneHref:    settings.phone           ? `tel:+91${settings.phone.replace(/\D/g, "").replace(/^91/, "")}` : siteConfig.phoneHref,
       email:        settings.email           || siteConfig.email,
       emailHref:    settings.email           ? `mailto:${settings.email}` : siteConfig.emailHref,
-      logoUrl:      settings.logoUrl         || null,
+      logoUrl:      settings.logoUrl         || siteConfig.logoUrl || null,
       social: {
         facebook:  settings.socialLinks?.facebook  || siteConfig.social.facebook,
         instagram: settings.socialLinks?.instagram || siteConfig.social.instagram,

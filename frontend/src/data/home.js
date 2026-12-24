@@ -7,24 +7,23 @@
 export const hero = {
   eyebrow:      "Tilak Global School · Jaipur",
   badge:        "Admissions Open · Session 2027-28",
-  headingLine1: "A stress-free place where",
-  headingLine2: "every child grows with character.",
-  // Keep full heading for SEO / non-visual use
-  heading:      "A stress-free place where every child grows with character.",
+  headingLine1: "Welcome to",
+  headingLine2: "Tilak Global School",
+  heading:      "Welcome to Tilak Global School",
   subtext:
-    "Tilak Global School is an English-medium, co-educational CBSE school offering classes from Nursery to XII — part of the trusted Tilak Group, Jaipur. We nurture curiosity, discipline, and lifelong learning.",
+    "A CBSE Affiliated English-Medium School in Jaipur — Nursery to Class XII. Nurturing Curious Minds, Building Future Leaders.",
   imageSrc: "https://res.cloudinary.com/h6erncmn/image/upload/v1794421761/tilak-global-school/hero/homepage-hero.jpg",
   imageAlt: "Tilak Global School campus — Bindayaka, Jaipur",
   cta: [
     {
       label:   "Enquire for Admission",
       href:    "/admissions/online-admission-form",
-      variant: "primary",   // solid red, square corners
+      variant: "primary",
     },
     {
       label:   "Explore Academics",
       href:    "/academics",
-      variant: "outline",   // white border, square corners
+      variant: "outline",
     },
   ],
 };
@@ -58,30 +57,30 @@ export const stats = [
   },
 ];
 
-// ── Chairman's Message ────────────────────────────────────────────────────────
+// ── Director's Message ────────────────────────────────────────────────────────
 export const directorMessage = {
   heading:     "Director's Message",
   quote:
     "Our vision is to create a nurturing and progressive learning environment where tradition meets innovation, knowledge inspires creativity, and values build character.",
   note:        "A Vision for Excellence, A Commitment to Values",
-  name:        "Mr. R. S. Tanwar",
-  designation: "Chairman, Tilak Global School",
+  name:        "Abhay Tanwar",
+  designation: "Director, Tilak Global School",
   cta: {
     label: "Read Full Message",
     href:  "/about-us/directors-message",
   },
   image: {
-    src:     "/images/chairman-rs-tanwar.jpg",
-    alt:     "Mr. R. S. Tanwar – Chairman, Tilak Global School",
+    src:     "https://res.cloudinary.com/h6erncmn/image/upload/v1794547657/tilak-global-school/media/ppw2ynow0qf2lwg8bwno.jpg",
+    alt:     "Abhay Tanwar – Director, Tilak Global School",
     caption: "Director",
   },
 };
 export const welcome = {
   label:   "Welcome to Tilak Global School",
-  heading: "Where every child learns without pressure and grows with character",
+  heading: "Welcome to Tilak Global School",
   paragraphs: [
-    "Tilak Global School is an English-medium, co-educational school from Nursery to Class XII, another venture of the Tilak Group, which also runs Tilak Public School at Triveni Nagar, Jaipur.",
-    "Following the NCERT/CBSE syllabus, the school takes a holistic and constructivist approach, offering equal educational and developmental opportunities in a stress-free environment.",
+    "Welcome to Tilak Global School, where every child's potential is nurtured with care, creativity, and commitment. Situated in Jaipur, our school is a CBSE-affiliated institution dedicated to providing quality education from Play Group to Class XII.",
+    "At Tilak Global School, we believe education is not just about academics — it's about building well-rounded individuals. Our experienced faculty, modern infrastructure, and holistic approach ensure that every student thrives — academically, socially, and emotionally.",
   ],
   highlights: [
     { value: "Nursery–XII", label: "Classes offered" },
@@ -263,23 +262,33 @@ export const faqs = {
   items: [
     {
       id: 1,
-      question: "Which board is Tilak Global School affiliated to?",
-      answer:   "The school follows the NCERT/CBSE curriculum and offers classes from Nursery to XII.",
+      question: "Which classes are offered at Tilak Global School?",
+      answer:   "Tilak Global School offers classes from Nursery (Play Group) to Class XII under the NCERT/CBSE curriculum.",
+    },
+    {
+      id: 2,
+      question: "What is the admission process?",
+      answer:   "The admission process involves submitting an enquiry, filling the application form, attending a brief interaction, and confirming the seat by submitting documents and paying the admission fee.",
     },
     {
       id: 3,
-      question: "How can I apply for admission?",
-      answer:   "You can fill the online admission form or visit the school office at Bindayaka, Mukandpura Road, Jaipur. Admissions for Session 2027-28 are open.",
+      question: "What documents are required for admission?",
+      answer:   "Birth certificate, previous school Transfer Certificate (TC), Aadhaar card, 4 passport-size photographs, parent ID proof, and address proof.",
     },
     {
       id: 4,
       question: "Is transport facility available?",
-      answer:   "Yes, school transport with security staff covers major routes in Jaipur (routes to be confirmed by the school).",
+      answer:   "Yes, school transport with security staff covers major routes in Jaipur. Routes and timings to be confirmed with the school office.",
     },
     {
       id: 5,
-      question: "Is Tilak Global School part of the Tilak Group?",
-      answer:   "Yes, it is another venture of the Tilak Group, which also runs Tilak Public School, Triveni Nagar, Jaipur.",
+      question: "What are the office timings?",
+      answer:   "The school office is open Monday to Saturday from 8:00 AM to 2:00 PM.",
+    },
+    {
+      id: 6,
+      question: "How can I contact the school?",
+      answer:   "Phone/WhatsApp: +91 9119112335 | Email: schooltilak@gmail.com | Address: Bindayaka (Bhutawali), Mukundpura Road, Jaipur - 302041.",
     },
   ],
 };

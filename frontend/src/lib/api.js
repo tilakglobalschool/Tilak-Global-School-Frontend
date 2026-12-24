@@ -6,64 +6,51 @@
  *   Client-side → '/api' (relative, Vercel rewrite → backend)
  *
  * All functions return { data, error } — never throw.
- * Includes retry logic for Render free-tier cold starts (502/503).
+ *
+ * Fallback strategy:
+ *   - 5-second timeout on public content requests (was 30s)
+ *   - No retries on cold-start errors for public pages (too slow)
+ *   - 502/503 retried once only for form submissions
+ *   - All failures return { data: null, error } so pages use static fallbacks
  */
 
 import { getApiBase } from './apiUrl';
 
-// ── Fetch with retry (handles Render cold-start 502/503) ─────────────────────
-async function fetchWithRetry(url, options = {}, retries = 2) {
-  for (let i = 0; i <= retries; i++) {
-    try {
-      const controller = new AbortController();
-      const timeout    = setTimeout(() => controller.abort(), 30000); // 30s timeout
-
-      const res = await fetch(url, {
-        ...options,
-        credentials: 'include',
-        signal:      controller.signal,
-      });
-
-      clearTimeout(timeout);
-
-      // Retry on gateway errors (Render cold-start or crash)
-      if ((res.status === 502 || res.status === 503) && i < retries) {
-        await new Promise(r => setTimeout(r, 5000)); // wait 5s before retry
-        continue;
-      }
-
-      return res;
-    } catch (err) {
-      if (i < retries) {
-        await new Promise(r => setTimeout(r, 5000));
-        continue;
-      }
-      throw err;
-    }
-  }
-}
-
+// ── Public page fetch — fast timeout, no retries ──────────────────────────────
 async function apiFetch(path, options = {}) {
-  const url = `${getApiBase()}${path}`;
+  const url        = `${getApiBase()}${path}`;
+  const isWrite    = options.method && options.method !== 'GET';
+  // Public reads: 5s timeout. Writes (form submissions): 15s.
+  const timeoutMs  = isWrite ? 15000 : 5000;
 
   try {
-    const res = await fetchWithRetry(url, {
+    const controller = new AbortController();
+    const timer      = setTimeout(() => controller.abort(), timeoutMs);
+
+    const res = await fetch(url, {
       headers: {
         'Content-Type': 'application/json',
         ...options.headers,
       },
       ...options,
+      credentials: 'include',
+      signal:      controller.signal,
     });
+
+    clearTimeout(timer);
+
+    // For form submissions retry once on cold-start
+    if ((res.status === 502 || res.status === 503) && isWrite) {
+      await new Promise(r => setTimeout(r, 3000));
+      return apiFetch(path, options);
+    }
 
     const json = await res.json().catch(() => ({}));
 
     if (!res.ok) {
       return {
         data:  null,
-        error: {
-          message: json.message || `Request failed (${res.status})`,
-          status:  res.status,
-        },
+        error: { message: json.message || `Request failed (${res.status})`, status: res.status },
       };
     }
 
@@ -74,7 +61,7 @@ async function apiFetch(path, options = {}) {
       data:  null,
       error: {
         message: err.name === 'AbortError'
-          ? 'Request timed out — backend may be starting up, please try again'
+          ? 'Request timed out'
           : (err.message || 'Network error'),
         status: 0,
       },

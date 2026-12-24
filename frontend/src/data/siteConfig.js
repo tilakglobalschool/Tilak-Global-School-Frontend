@@ -38,7 +38,6 @@ export const siteConfig = {
   admissionSession:  "2027-28",
   officeTimings:     "8:00 AM – 2:00 PM",
 
-  // Social media — pending CF-14 (not yet confirmed by client)
   social: {
     facebook:  "",
     instagram: "",
@@ -51,11 +50,9 @@ export const siteConfig = {
   logoInitials: "TGS",
   /**
    * logoUrl — Cloudinary URL of the school logo.
-   * Set via Admin Panel → Settings → Upload Logo.
-   * The API returns this in settings.logoUrl (SiteSettings.logoUrl in MongoDB).
-   * Leave empty here — Footer & Header fall back to logoInitials ("TGS") when null.
-   * Once uploaded via admin, this is served from: settings.logoUrl passed as prop.
+   * This is the actual logo uploaded via Admin Panel → Settings.
+   * Used as static fallback when backend is offline.
    */
-  logoUrl:  "",
-  mapEmbed: "", // CF-11 — Google Maps URL not yet provided by client
+  logoUrl:  "https://res.cloudinary.com/h6erncmn/image/upload/v1794406350/tilak-global-school/media/vbwnmigsmojxzdhtg0d2.png",
+  mapEmbed: "",
 };
