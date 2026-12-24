@@ -3,11 +3,24 @@ import { schoolLocation as d } from "@/data/contact";
 /**
  * SchoolLocationMap — server component.
  * Always-visible Google Maps embed for the Contact Us page.
- * Uses iframe embed with school address query — no paid API required.
- * Sharp corners, navy/red theme, consistent with the rest of the site.
+ *
+ * Uses the free Google Maps embed (no API key required).
+ * The ?q= format with the school name + address shows a search result pin.
+ *
+ * To get a proper verified embed URL with a precise pin:
+ *   1. Open Google Maps → search "Tilak Global School Bindayaka Jaipur"
+ *   2. Click Share → Embed a map → Copy the iframe src URL
+ *   3. Set schoolLocation.mapEmbedSrc in data/contact.js to that URL
+ *   4. The component will automatically use it over the fallback
  */
 export default function SchoolLocationMap() {
-  const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(d.mapQuery)}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
+  // Priority: official embed URL from data → free query-based embed
+  const hasValidEmbed = d.mapEmbedSrc && !d.mapEmbedSrc.includes('pb=!1m18');
+  const mapSrc = hasValidEmbed
+    ? d.mapEmbedSrc
+    : `https://maps.google.com/maps?q=${encodeURIComponent(
+        'Tilak Global School, Gram Bhutawali, Mukandpura Road, Bindayaka, Jaipur, Rajasthan 302041'
+      )}&t=&z=17&ie=UTF8&iwloc=&output=embed`;
 
   return (
     <section className="w-full bg-white pt-8 md:pt-10 pb-12 md:pb-16">
@@ -27,11 +40,11 @@ export default function SchoolLocationMap() {
           </p>
         </div>
 
-        {/* Map container */}
+        {/* Map iframe */}
         <div className="border-t-4 border-red-600 border border-[#0B3D91]/15 shadow-sm overflow-hidden">
           <iframe
             src={mapSrc}
-            title="Tilak Global School Location — Bindayaka, Mukundpura Road, Jaipur"
+            title="Tilak Global School Location — Bindayaka, Mukandpura Road, Jaipur"
             width="100%"
             className="h-[280px] sm:h-[340px] md:h-[400px] lg:h-[450px] w-full block"
             style={{ border: 0 }}
@@ -41,17 +54,13 @@ export default function SchoolLocationMap() {
           />
         </div>
 
-        {/* Info strip below map */}
+        {/* Info strip — always visible even if map fails to load */}
         <div className="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4
                         border border-[#0B3D91]/10 bg-[#F4F7FC] px-5 py-4">
-
-          {/* Address */}
           <div className="min-w-0">
             <p className="text-sm font-semibold text-[#0B3D91] leading-snug">{d.schoolName}</p>
             <p className="text-xs text-[#5B6785] mt-0.5 leading-relaxed">{d.address}</p>
           </div>
-
-          {/* Get Directions button */}
           <a
             href={d.getDirections.href}
             target="_blank"

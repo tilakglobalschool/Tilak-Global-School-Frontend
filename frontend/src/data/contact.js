@@ -29,14 +29,19 @@ export const schoolLocation = {
   heading:     "Find Us on the Map",
   description: "Visit Tilak Global School and discover an inspiring environment for your child's educational journey.",
   schoolName:  "Tilak Global School",
-  address:     "Mukandpura Road, Bindayaka, Jaipur Nagar Nigam Area, Rajasthan 302041",
-  mapQuery:    "Tilak Global School, Mukandpura Road, Bindayaka, Jaipur Nagar Nigam Area, Rajasthan 302041",
+  address:     "Gram Bhutawali, Mukandpura Road, Bindayaka, Jaipur, Rajasthan 302041",
+  /**
+   * mapEmbedSrc — Set this to the official Google Maps embed URL for a verified pin.
+   * Steps: Google Maps → search school → Share → Embed a map → copy iframe src.
+   * Leave empty to use the automatic address-based search embed below.
+   */
+  mapEmbedSrc: "",
   getDirections: {
     label: "Get Directions",
-    href:  "https://www.google.com/maps/dir/?api=1&destination=Tilak+Global+School%2C+Mukandpura+Road%2C+Bindayaka%2C+Jaipur+Nagar+Nigam+Area%2C+Rajasthan+302041",
+    href:  "https://www.google.com/maps/dir/?api=1&destination=Tilak+Global+School+Gram+Bhutawali+Mukandpura+Road+Bindayaka+Jaipur+Rajasthan+302041",
   },
   viewOnMaps: {
     label: "View on Google Maps",
-    href:  "https://www.google.com/maps/search/Tilak+Global+School+Mukandpura+Road+Bindayaka+Jaipur+302041",
+    href:  "https://www.google.com/maps/search/Tilak+Global+School+Gram+Bhutawali+Mukandpura+Road+Bindayaka+Jaipur+Rajasthan+302041",
   },
 };
