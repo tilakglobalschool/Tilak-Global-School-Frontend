@@ -171,13 +171,13 @@ export default function Header({ settings }) {
             </Link>
 
             {/* Desktop Nav */}
-            <ul className="hidden lg:flex items-center gap-0.5 xl:gap-1">
+            <ul className="hidden lg:flex items-center gap-0 xl:gap-0.5">
               {NAV_ITEMS.map((item) => (
                 <li key={item.label} className="relative"
                   onMouseEnter={() => item.children && setOpenDropdown(item.label)}
                   onMouseLeave={() => setOpenDropdown(null)}
                 >
-                  <Link href={item.href} className={`relative flex items-center gap-1 px-2.5 xl:px-3 py-2 text-sm font-medium rounded hover:bg-white/10 transition-colors after:absolute after:left-0 after:-bottom-0.5 after:h-[2px] after:rounded-full after:bg-[#C8102E] after:transition-all after:duration-300 after:ease-in-out ${isActive(item.href) ? "after:w-full" : "after:w-0 hover:after:w-full"}`}>
+                  <Link href={item.href} className={`relative flex items-center gap-1 px-2 xl:px-2.5 py-2 text-xs xl:text-sm font-medium rounded hover:bg-white/10 transition-colors whitespace-nowrap after:absolute after:left-0 after:-bottom-0.5 after:h-[2px] after:rounded-full after:bg-[#C8102E] after:transition-all after:duration-300 after:ease-in-out ${isActive(item.href) ? "after:w-full" : "after:w-0 hover:after:w-full"}`}>
                     {item.label}
                     {item.children && (
                       <ChevronDown size={13} className={`opacity-70 transition-transform duration-200 ${openDropdown === item.label ? "rotate-180" : ""}`} />
